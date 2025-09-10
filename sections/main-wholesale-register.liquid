@@ -1,0 +1,183 @@
+{{ 'wholesale-register.css' | asset_url | stylesheet_tag }}
+<script src="{{- 'wholesale-register.js' | asset_url -}}" defer></script>
+
+<section id="wholesale-register-form">
+  <div class="container">
+    <div class="page-header">
+      <nav
+        aria-label="{{ 'general.breadcrumb.title' | t }}"
+        class="breadcrumb breadcrumb--floating text--xsmall hidden-phone"
+      >
+        <ol class="breadcrumb__list" role="list">
+          <li class="breadcrumb__item">
+            <a class="breadcrumb__link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a>
+          </li>
+
+          <li class="breadcrumb__item">
+            <span class="breadcrumb__link" aria-current="page">{{ page.title }}</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="page-content page-content--{{ section.settings.page_width }} rte">
+      <div class="signup-form">
+        {% form 'contact' %}
+          <h5 class="group-header">Persoonlijke gegevensss</h5>
+          <div class="input-group">
+            <div class="input">
+              <input
+                id="wholesale-form-first-name"
+                type="text"
+                class="input__field"
+                name="wholesale[voornaam]"
+                aria-label="first name"
+                required
+                value=""
+              >
+              <label for="contact-form-name" class="input__label">{{ 'customer.register.first_name' | t }}</label>
+            </div>
+            <div class="input">
+              <input
+                id="wholesale-form-last-name"
+                type="text"
+                class="input__field"
+                name="wholesale[achternaam]"
+                aria-label="last name"
+                required
+                value=""
+              >
+              <label for="contact-form-name" class="input__label">{{ 'customer.register.last_name' | t }}</label>
+            </div>
+          </div>
+          <div class="input">
+            <input
+              id="wholesale-form-email"
+              type="text"
+              class="input__field"
+              name="wholesale[email]"
+              aria-label="email"
+              required
+              value=""
+            >
+            <label for="contact-form-email" class="input__label">{{ 'customer.register.email' | t }}</label>
+          </div>
+          <div class="input">
+            <input
+              id="wholesale-form-phone"
+              type="text"
+              class="input__field"
+              name="wholesale[telefoon]"
+              aria-label="phone"
+              required
+              value=""
+            >
+            <label for="contact-form-phone" class="input__label">{{ 'customer.addresses.phone' | t }}</label>
+          </div>
+          <h5 class="group-header">Bedrijfsgegevens</h5>
+          <div class="input">
+            <input
+              id="wholesale-form-company"
+              type="text"
+              class="input__field"
+              name="wholesale[bedrijf]"
+              aria-label="company"
+              required
+              value=""
+            >
+            <label for="contact-form-company" class="input__label">{{ 'customer.register.company_name' | t }}</label>
+          </div>
+          <div class="input-group">
+            <div class="input">
+              <input
+                id="wholesale-form-address"
+                type="text"
+                class="input__field"
+                name="wholesale[adres]"
+                aria-label="address"
+                required
+                value=""
+              >
+              <label for="contact-form-address" class="input__label">{{ 'customer.addresses.address1' | t }}</label>
+            </div>
+            <div class="input">
+              <input
+                id="wholesale-form-zipcode"
+                type="text"
+                class="input__field"
+                name="wholesale[postcode]"
+                aria-label="zipcode"
+                required
+                value=""
+              >
+              <label for="contact-form-zipcode" class="input__label">{{ 'customer.addresses.zip' | t }}</label>
+            </div>
+          </div>
+          <div class="input-group">
+            <div class="input">
+              <input
+                id="wholesale-form-city"
+                type="text"
+                class="input__field"
+                name="wholesale[stad]"
+                aria-label="city"
+                required
+                value=""
+              >
+              <label for="contact-form-city" class="input__label">{{ 'customer.addresses.city' | t }}</label>
+            </div>
+            <div class="input">
+              <input
+                id="wholesale-form-country"
+                type="text"
+                class="input__field"
+                name="wholesale[land]"
+                aria-label="country"
+                required
+                value=""
+              >
+              <label for="contact-form-country" class="input__label">{{ 'customer.addresses.country' | t }}</label>
+            </div>
+          </div>
+          <div class="input">
+            <input
+              id="wholesale-form-vat"
+              type="text"
+              class="input__field"
+              name="wholesale[vat_number]"
+              aria-label="vat number"
+              required
+              value=""
+            >
+            <label for="contact-form-vat" class="input__label">{{ 'customer.register.vat' | t }}</label>
+          </div>
+          <div class="form-group">
+  <label for="customer_notes">Customer Notes</label>
+  <textarea id="customer_notes" name="customer[notes]" rows="4" placeholder="Add any notes here..."></textarea>
+</div>
+          <div class="error-container">
+            <div class="error-message hidden" id="wholesale-form-error">
+              <span class="error-message__text"></span>
+            </div>
+          </div>
+          <button
+            type="submit"
+            id="wholesale-register-submit"
+            is="loader-button"
+            class="form__submit button button--primary button--full"
+            disabled
+          >
+            Aanvraag versturen
+          </button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wholesale Register Form",
+  "settings": []
+}
+{% endschema %}

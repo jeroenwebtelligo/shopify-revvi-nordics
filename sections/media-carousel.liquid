@@ -1,0 +1,113 @@
+{% schema %}
+{
+  "name": "Media Carousel",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Afbeelding",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Afbeelding"
+        }
+      ]
+    },
+    {
+      "type": "video_upload",
+      "name": "Video (upload)",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video_file",
+          "label": "Video uit mediabibliotheek"
+        }
+      ]
+    },
+    {
+      "type": "video_url",
+      "name": "Video (YouTube/Vimeo)",
+      "settings": [
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL (YouTube of Vimeo)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media Carousel",
+      "category": "Aangepast"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Flickity CSS en JS -->
+<link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+<script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+
+<style>
+  .media-carousel {
+    margin-bottom: 40px;
+  }
+  .media-carousel .carousel {
+    background: #f5f5f5;
+  }
+  .media-carousel .carousel-cell {
+    width: 100%;
+    margin-right: 0;
+  }
+  .media-carousel img,
+  .media-carousel iframe,
+  .media-carousel video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+
+<div class="media-carousel">
+  <div class="carousel">
+    {% for block in section.blocks %}
+      <div class="carousel-cell">
+        {% case block.type %}
+          {% when 'image' %}
+            {% if block.settings.image %}
+              <img src="{{ block.settings.image | image_url: width: 2000 }}">
+            {% endif %}
+          {% when 'video_upload' %}
+            {% if block.settings.video_file %}
+              <video controls>
+                <source src="{{ block.settings.video_file | video_url }}" type="video/mp4">
+              </video>
+            {% endif %}
+          {% when 'video_url' %}
+            {% if block.settings.video_url %}
+              <iframe src="{{ block.settings.video_url | replace: 'watch?v=', 'embed/' }}" frameborder="0" allowfullscreen></iframe>
+            {% endif %}
+        {% endcase %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var carousel = document.querySelector('.media-carousel .carousel');
+    if (carousel) {
+      new Flickity(carousel, {
+        cellAlign: 'center',
+        contain: true,
+        wrapAround: true,
+        autoPlay: 4000,
+        pauseAutoPlayOnHover: true,
+        pageDots: true,
+        imagesLoaded: true
+      });
+    }
+  });
+</script>

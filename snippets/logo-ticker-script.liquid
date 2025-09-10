@@ -1,0 +1,31 @@
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function initLogoTicker(wrapper) {
+    if (!wrapper) return;
+    
+    // Set animation duration
+    const speed = wrapper.dataset.speed || 20;
+    const contents = wrapper.querySelectorAll('.marquee__content');
+    
+    contents.forEach(content => {
+      content.style.animationDuration = `${speed}s`;
+    });
+    
+    // Set zoom scale CSS variable
+    const zoomEnabled = wrapper.dataset.zoomEnabled === 'true';
+    const zoomScale = wrapper.dataset.zoomScale || 110;
+    wrapper.style.setProperty('--zoom-scale', zoomScale);
+  }
+
+  // Initialize all logo tickers on page load
+  const wrappers = document.querySelectorAll('.logo-ticker-wrapper');
+  wrappers.forEach(initLogoTicker);
+
+  // Handle Shopify theme editor events
+  if (Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(event) {
+      const wrapper = event.target.querySelector('.logo-ticker-wrapper');
+      initLogoTicker(wrapper);
+    });
+  }
+});</script>

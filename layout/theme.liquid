@@ -1,0 +1,646 @@
+{%- comment %}<locksmith:0817>{% endcomment -%}
+  {%- include 'locksmith' -%}
+{%- comment %}</locksmith:0817>{% endcomment -%}
+
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  NOTE TO DEVELOPERS: welcome to Focal theme! We hope that you will enjoy editing this theme as much as we did for
+    developing it. We have put a lot of work to make this theme as developer friendly as possible by offering you
+    hooks to integrate into critical parts of the theme. You will find the complete technical documentation (including
+    all events, dependencies...) in the "custom.js" file, located in the Assets folder.
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<!doctype html>
+
+{%- assign direction = 'ltr' -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'ar', 'arc', 'dv', 'fa', 'ha', 'he', 'kwh', 'ks', 'ku', 'ps', 'ur', 'yi' -%}
+    {%- assign direction = 'rtl' -%}
+{%- endcase -%}
+
+<html class="no-js" lang="nl" dir="{{ direction }}">
+  <head>
+    {{ locksmith_initializations }}
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 2000,
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+    </script>
+    <!-- Start cookieyes banner -->
+    <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/common/shopify.js"></script>
+    <script
+      id="cookieyes"
+      type="text/javascript"
+      src="https://cdn-cookieyes.com/client_data/9af15aee8a26587bcc8cd6b0/script.js"
+    ></script>
+    <!-- End cookieyes banner -->
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-TSGJ3CG');
+    </script>
+    <!-- End Google Tag Manager -->
+    <!-- Redirect to login page if customer is not logged in -->
+    {% if customer == null %}
+      <script>
+        // Array of language codes
+        var languages = [
+          'af',
+          'ax',
+          'al',
+          'dz',
+          'as',
+          'ad',
+          'ao',
+          'ai',
+          'aq',
+          'ag',
+          'ar',
+          'am',
+          'aw',
+          'au',
+          'at',
+          'az',
+          'bs',
+          'bh',
+          'bd',
+          'bb',
+          'by',
+          'be',
+          'bz',
+          'bj',
+          'bm',
+          'bt',
+          'bo',
+          'bq',
+          'ba',
+          'bw',
+          'bv',
+          'br',
+          'io',
+          'bn',
+          'bg',
+          'bf',
+          'bi',
+          'cv',
+          'kh',
+          'cm',
+          'ca',
+          'ky',
+          'cf',
+          'td',
+          'cl',
+          'cn',
+          'cx',
+          'cc',
+          'co',
+          'km',
+          'cg',
+          'cd',
+          'ck',
+          'cr',
+          'ci',
+          'hr',
+          'cu',
+          'cw',
+          'cy',
+          'cz',
+          'dk',
+          'dj',
+          'dm',
+          'do',
+          'ec',
+          'eg',
+          'sv',
+          'gq',
+          'er',
+          'ee',
+          'sz',
+          'et',
+          'fk',
+          'fo',
+          'fj',
+          'fi',
+          'fr',
+          'gf',
+          'pf',
+          'tf',
+          'ga',
+          'gm',
+          'ge',
+          'de',
+          'gh',
+          'gi',
+          'gr',
+          'gl',
+          'gd',
+          'gp',
+          'gu',
+          'gt',
+          'gg',
+          'gn',
+          'gw',
+          'gy',
+          'ht',
+          'hm',
+          'va',
+          'hn',
+          'hk',
+          'hu',
+          'is',
+          'in',
+          'id',
+          'ir',
+          'iq',
+          'ie',
+          'im',
+          'il',
+          'it',
+          'jm',
+          'jp',
+          'je',
+          'jo',
+          'kz',
+          'ke',
+          'ki',
+          'kp',
+          'kr',
+          'kw',
+          'kg',
+          'la',
+          'lv',
+          'lb',
+          'ls',
+          'lr',
+          'ly',
+          'li',
+          'lt',
+          'lu',
+          'mo',
+          'mg',
+          'mw',
+          'my',
+          'mv',
+          'ml',
+          'mt',
+          'mh',
+          'mq',
+          'mr',
+          'mu',
+          'yt',
+          'mx',
+          'fm',
+          'md',
+          'mc',
+          'mn',
+          'me',
+          'ms',
+          'ma',
+          'mz',
+          'mm',
+          'na',
+          'nr',
+          'np',
+          'nl',
+          'nc',
+          'nz',
+          'ni',
+          'ne',
+          'ng',
+          'nu',
+          'nf',
+          'mk',
+          'mp',
+          'no',
+          'om',
+          'pk',
+          'pw',
+          'ps',
+          'pa',
+          'pg',
+          'py',
+          'pe',
+          'ph',
+          'pn',
+          'pl',
+          'pt',
+          'pr',
+          'qa',
+          're',
+          'ro',
+          'ru',
+          'rw',
+          'bl',
+          'sh',
+          'kn',
+          'lc',
+          'mf',
+          'pm',
+          'vc',
+          'ws',
+          'sm',
+          'st',
+          'sa',
+          'sn',
+          'rs',
+          'sc',
+          'sl',
+          'sg',
+          'sx',
+          'sk',
+          'si',
+          'sb',
+          'so',
+          'za',
+          'gs',
+          'ss',
+          'es',
+          'lk',
+          'sd',
+          'sr',
+          'sj',
+          'se',
+          'ch',
+          'sy',
+          'tw',
+          'tj',
+          'tz',
+          'th',
+          'tl',
+          'tg',
+          'tk',
+          'to',
+          'tt',
+          'tn',
+          'tr',
+          'tm',
+          'tc',
+          'tv',
+          'ug',
+          'ua',
+          'ae',
+          'gb',
+          'us',
+          'um',
+          'uy',
+          'uz',
+          'vu',
+          've',
+          'vn',
+          'vg',
+          'vi',
+          'wf',
+          'eh',
+          'ye',
+          'zm',
+          'zw',
+          'en',
+          'uk',
+        ];
+
+        // Function to get the language prefix from the current pathname
+        function getLanguagePrefix(pathname) {
+          for (var i = 0; i < languages.length; i++) {
+            var lang = languages[i];
+            if (pathname.startsWith('/' + lang + '/')) {
+              return '/' + lang;
+            }
+          }
+          return '';
+        }
+
+        // Function to generate localized paths
+        function generateLocalizedPaths(basePaths, languages) {
+          var localizedPaths = [];
+          for (var i = 0; i < languages.length; i++) {
+            var lang = languages[i];
+            for (var j = 0; j < basePaths.length; j++) {
+              localizedPaths.push('/' + lang + basePaths[j]);
+            }
+          }
+          return localizedPaths;
+        }
+
+        // Function to check if the current pathname is an account page
+        function isAccountPage(pathname) {
+          if (pathname.startsWith('/account')) {
+            return true;
+          }
+          var langPrefix = getLanguagePrefix(pathname);
+          return pathname.startsWith(langPrefix + '/account');
+        }
+
+        // Check if the current page is not a login or register page
+        if (!isAccountPage(window.location.pathname)) {
+          // Get the language prefix from the current pathname
+          var langPrefix = getLanguagePrefix(window.location.pathname);
+          // Redirect to the appropriate login page
+          window.location.href = langPrefix + '/account/login';
+        }
+      </script>
+    {% endif %}
+    <!-- End redirect to login page if customer is not logged in -->
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0"
+    >
+    <meta name="theme-color" content="{{ settings.header_background }}">
+
+    <title>
+      {% if page_title == blank -%}
+        {{- shop.name -}}
+      {%- else -%}
+        {{- page_title -}}
+        {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- endif %}
+    </title>
+
+    <!-- Avada Boost Sales Script -->
+    {% include 'avada-boost-sales' %}
+    <!-- /Avada Boost Sales Script -->
+
+    {%- if page_description -%}
+      {%- comment %}<locksmith:84cc>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="description" content="{{ page_description | escape }}">{% endif -%}
+        {%- comment %}original: <meta name="description" content="{{ page_description | escape }}">{%- endcomment %}
+      {%- comment %}</locksmith:84cc>{% endcomment -%}
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '96x96' }}" type="image/png">
+    {%- endif -%}
+
+    {%- comment -%}Few prefech to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+    {%- unless settings.heading_font.system? and settings.text_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    {%- comment -%}Preload important resources{%- endcomment -%}
+    <link rel="preload" as="style" href="{{ 'theme.css' | asset_url }}">
+    <link rel="preload" as="script" href="{{ 'vendor.js' | asset_url }}">
+    <link rel="preload" as="script" href="{{ 'theme.js' | asset_url }}">
+    <script async src="{{ 'custom.js' |  asset_url }}"></script>
+
+    {%- comment -%}Preload images on known pages{%- endcomment -%}
+
+    {%- comment -%}
+      IMPLEMENTATION NOTE: for improving performance, Focal tries to preload images on known pages (such as blog page,
+      product or collection pages). In order to keep a main JS file size minimal, the theme also lazyloads non-essential
+      libraries (such as PhotoSwipe or Flickity) and only loads them on demand.
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' -%}
+      {%- assign selected_media = product.selected_variant.featured_media | default: product.featured_media -%}
+
+      <link rel="preload" as="fetch" href="{{ product.url }}.js" crossorigin>
+      <link
+        rel="preload"
+        as="image"
+        imagesizes="(max-width: 999px) calc(100vw - 48px), 640px"
+        imagesrcset="{% render 'image-attributes', image: selected_media, sizes: '400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800', sizes_only: true %}"
+      >
+
+      {%- if product.media.size > 1 -%}
+        <link rel="preload" as="script" href="{{ 'flickity.js' | asset_url }}">
+      {%- endif -%}
+    {%- elsif request.page_type == 'collection' and collection.image -%}
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 740px)"
+        imagesizes="100vw"
+        imagesrcset="{% render 'image-attributes', image: collection.image, sizes: '400,500,600,700,800,900,1000', height_constraint: 600, crop: 'center', sizes_only: true %}"
+      >
+      <link
+        rel="preload"
+        as="image"
+        media="(min-width: 741px)"
+        imagesizes="100vw"
+        imagesrcset="{% render 'image-attributes', image: collection.image, sizes: '600,700,800,1000,1200,1400,1600,1800,2000,2200,2400,2600', sizes_only: true %}"
+      >
+    {%- elsif request.page_type == 'article' and article.image -%}
+      <link
+        rel="preload"
+        as="image"
+        imagesizes="(max-width: 740px) 100vw, {% if article.image.aspect_ratio >= 1 %}50vw{% else %}37.5vw{% endif %}"
+        imagesrcset="{% render 'image-attributes', image: article.image, sizes: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500', sizes_only: true %}"
+      >
+    {%- endif -%}
+
+    {% render 'social-meta-tags' %}
+    {% render 'microdata-schema' %}
+    {% render 'css-variables', direction: direction %}
+    {% render 'js-variables', direction: direction %}
+
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+
+    <script src="{{ 'vendor.js' | asset_url }}" defer></script>
+    {% unless template == 'cart' %}
+      <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {% endunless %}
+
+    {{ content_for_header }}
+    <!-- CreativeR Store Pickup -->
+
+    <!-- CreativeR Store Pickup -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    {% include 'storeifyapps-storelocator-header' %}
+  </head>
+
+  {%- assign feature_classes = '' -%}
+
+  {%- if settings.show_image_zoom -%}
+    {% assign feature_classes = feature_classes | append: ' features--image-zoom' %}
+  {%- endif -%}
+
+  <body class="no-focus-outline {{ feature_classes }}" data-instant-allow-query-string>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TSGJ3CG"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    {%- comment -%}Common SVG definitions that we are re-using in several places{%- endcomment -%}
+    <svg class="visually-hidden">
+      <linearGradient id="rating-star-gradient-half">
+        <stop offset="50%" stop-color="rgb(var(--product-star-rating))" />
+        <stop offset="50%" stop-color="rgb(var(--product-star-rating))" stop-opacity="0.4" />
+      </linearGradient>
+    </svg>
+
+    <a href="#main" class="visually-hidden skip-to-content">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    <loading-bar class="loading-bar"></loading-bar>
+
+    {%- if request.page_type != 'gift_card' and request.page_type != 'password' -%}
+      {%- section 'announcement-bar' -%}
+      {%- section 'header' -%}
+
+      {%- unless request.page_type == 'cart' -%}
+        {%- section 'popup' -%}
+      {%- endunless -%}
+
+      {%- unless settings.cart_type == 'page' or request.page_type == 'cart' -%}
+        {%- section 'mini-cart' -%}
+      {%- endunless -%}
+    {%- endif -%}
+
+    <div id="main" role="main" class="anchor">
+      {%- comment -%}
+        IMPLEMENTATION NOTE: on collection and search page, the theme was designed to show on mobile the filter bar and/or sort
+          by at the very top of the page. However, due to the fact that sections are isolated, I had to move the code
+          here. Then, the collection section, based on the selected settings, will eventually hide those elements in CSS
+      {%- endcomment -%}
+      {%- if request.page_type == 'collection' or request.page_type == 'search' -%}
+        {%- assign active_filters_count = 0 -%}
+
+        {%- if request.page_type == 'collection' -%}
+          {%- assign filters = collection.filters -%}
+        {%- else -%}
+          {%- assign filters = search.filters -%}
+        {%- endif -%}
+
+        {%- for filter in filters -%}
+          {%- if filter.type == 'list' -%}
+            {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+          {%- elsif filter.type == 'price_range' and filter.min_value.value or filter.max_value.value -%}
+            {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign is_toolbar_collapsed = false -%}
+
+        {%- if request.page_type == 'search' and search.results.first.object_type != 'product' -%}
+          {%- assign is_toolbar_collapsed = true -%}
+        {%- endif -%}
+
+        <div
+          id="mobile-facet-toolbar"
+          class="mobile-toolbar {% if is_toolbar_collapsed %}is-collapsed{% endif %} hidden-lap-and-up"
+        >
+          <button
+            is="toggle-button"
+            class="mobile-toolbar__item mobile-toolbar__item--filters {% if active_filters_count > 0 %}has-filters{% endif %}"
+            aria-expanded="false"
+            aria-controls="facet-filters"
+          >
+            {%- render 'icon' with 'filters' -%}
+            <span class="mobile-toolbar__item-label">{{- 'collection.general.filters' | t -}}</span>
+          </button>
+
+          <button
+            is="toggle-button"
+            class="mobile-toolbar__item mobile-toolbar__item--sort"
+            aria-expanded="false"
+            aria-controls="sort-by-popover"
+          >
+            <span class="mobile-toolbar__item-label">{{- 'collection.general.sort_by' | t -}}</span>
+            {%- render 'icon' with 'chevron' -%}
+          </button>
+        </div>
+      {%- endif -%}
+
+      {{ content_for_layout }}
+      {% capture stn_app %}{% include 'station-tabs' %}{% endcapture -%}
+      {%- if stn_app contains 'Station.Apps' %}{{ stn_app }}{% endif %}
+
+      {%- unless request.page_type == 'index' or request.page_type == 'password' or request.page_type == 'gift_card' -%}
+        {%- section 'static-text-with-icons' -%}
+        {%- section 'static-newsletter' -%}
+      {%- endunless -%}
+    </div>
+
+    {%- if request.page_type != 'gift_card' and request.page_type != 'password' -%}
+      {%- section 'footer' -%}
+    {%- endif -%}
+
+    <!-- HC - Locksmith login form adjustment - 28 October '21 -->
+    <script>
+      $('#template .large_form input').on('focus', function () {
+        let label = $(this).prev('label');
+        $(label).addClass('active');
+        $('.large_form label').not(label).removeClass('active');
+      });
+    </script>
+
+    {% include 'storeifyapps-storelocator-footer' %}
+    <!-- WPD Start -->
+    {% if customer.tags.size > 0 and template != 'cart' %}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          let checkoutbtninterval = setInterval(function () {
+            var x = document.querySelectorAll(
+              "input[name='checkout'], button[name='checkout'], input[name='goto_pp'], button[name='goto_pp'], input[name='goto_gc'], button[name='goto_gc'], [href$='checkout']"
+            );
+            var WPD_RedirectToCart = function (e) {
+              e.stopPropagation();
+              e.preventDefault();
+              window.location = '/cart';
+            };
+            for (var i = 0; i < x.length; i++) {
+              x[i].addEventListener('click', WPD_RedirectToCart, false);
+            }
+          }, 500);
+        });
+      </script>
+    {% endif %}
+
+    <!-- WPD End -->
+    {%- include 'instabuy' %}
+    {% include 'revy-discounts-script' %}
+  </body>
+  <!-- GTranslate -->
+
+  <script>
+    let lang = document.getElementsByTagName('html')[0].getAttribute('lang');
+
+    let arrFr = document.querySelectorAll("[title='Français']");
+
+    let arrNl = document.querySelectorAll("[title='Nederlands']");
+
+    if (lang == 'fr') {
+      for (let i = 0; i < arrFr.length; i++) {
+        arrFr[i].style.color = '#78a6b4';
+      }
+    }
+
+    if (lang == 'nl') {
+      for (let i = 0; i < arrNl.length; i++) {
+        arrNl[i].style.color = '#78a6b4';
+      }
+    }
+  </script>
+</html>

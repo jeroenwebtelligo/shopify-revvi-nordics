@@ -1,0 +1,26 @@
+{% liquid
+  if customer.tags contains 'B2B'
+    assign compareAtPrice = product.compare_at_price
+  else
+    assign vatLowCollections = 'wondverzorging, kinesiologie, kinesiologietape' | split: ', '
+
+    for collection in product.collections
+      if vatLowCollections contains collection.handle
+        assign vatRate = 0.09
+        break
+      else
+        assign vatRate = 0.21
+      endif
+    endfor
+
+    assign tax = product.compare_at_price | times: vatRate
+    assign compareAtPrice = product.compare_at_price | plus: tax
+  endif
+%}
+
+{% if currency_code_enabled %}
+  <span class='ymq-b2b-price-hidden' ymq-b2b-product-id='{{ product.id }}' ymq-b2b-product-handle='{{ product.handle }}' ymq-b2b-variant-price ymq-b2b-variant-id='{{ variant.id }}' ymq-b2b-product-compare-price>{{- compareAtPrice | money_with_currency -}}</span>
+{% else %}
+  <span class='ymq-b2b-price-hidden' ymq-b2b-product-id='{{ product.id }}' ymq-b2b-product-handle='{{ product.handle }}' ymq-b2b-variant-price ymq-b2b-variant-id='{{ variant.id }}' ymq-b2b-product-compare-price>{{- compareAtPrice | money -}}</span>
+{% endif %}
+{% comment %}<!-- ymq b2b done -->{% endcomment %}

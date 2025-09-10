@@ -1,0 +1,123 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "28ce7d1a-29d2-4ef4-8045-817544a95b18": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "color",
+            "size_chart_page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false
+          }
+        },
+        "d2e3aa9a-664c-4598-93e3-af90011cc527": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "quantity_selector",
+        "28ce7d1a-29d2-4ef4-8045-817544a95b18",
+        "buy_buttons",
+        "d2e3aa9a-664c-4598-93e3-af90011cc527"
+      ],
+      "settings": {
+        "show_vendor": true,
+        "show_sku": true,
+        "show_taxes_included": true,
+        "show_product_rating": false,
+        "show_sticky_add_to_cart": true,
+        "show_share_buttons": false,
+        "help_page": "contact",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "fade"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "description"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "KLANTEN DIE DIT PRODUCT KOCHTEN, KOCHTEN OOK ...",
+        "recommendations_count": 4,
+        "background": "#f5f5f5",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1635571074ca2f5af5": {
+      "type": "featured-collections",
+      "blocks": {
+        "72859eae-e3a0-4799-ab8c-35c6189a6f4c": {
+          "type": "collection",
+          "settings": {
+            "collection": "promo-packs",
+            "label": "SPORTPACKS",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "72859eae-e3a0-4799-ab8c-35c6189a6f4c"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "COMBINATIE VOORDEEL",
+        "content": "<p>ONTDEK ONZE VOORDEELPAKKETTEN </p>",
+        "products_count": 4,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-content",
+    "product-recommendations",
+    "1635571074ca2f5af5"
+  ]
+}
